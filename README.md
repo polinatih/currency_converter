@@ -1,4 +1,30 @@
-# currency_converter
+# Currency converter with official BNM exchange rates
+
+Desktop currency converter (Python, Tkinter) that uses the official daily exchange rates of the National Bank of Moldova (BNM).
+Built as a university lab on spec-driven development with AI tools.
+
+**Stack:** Python 3.12 (standard library only) · Tkinter · `urllib` + XML parsing · unittest · GitHub Spec Kit · Google Antigravity
+
+**What it does**
+
+- Converts between MDL and any currency in the BNM daily XML feed, including cross rates through MDL (e.g. USD → EUR), with BNM nominal handling.
+- Works on weekends and holidays: steps back up to 10 days to the last published rate and tells the user the actual rate date.
+- Works offline: falls back to the last successful response saved in a local JSON cache; corrupt or empty responses never overwrite it.
+- Validates input (empty, zero, negative, non-numeric, `nan`/`inf`, same currency) and explains errors next to the field.
+
+**How it was built**
+
+1. Specifications first, in GitHub Spec Kit (constitution, spec, plan, data model, contracts, tasks), refined with several `/speckit.analyze` cycles.
+2. Implementation by an AI coding agent (Google Antigravity) from `tasks.md`, phase by phase, one commit per phase.
+3. Manual testing: 60 unit tests, including edge cases (malformed and HTML responses, zero rates, weekends) that found and fixed real bugs.
+
+Each stage was developed in its own branch and merged through a pull request. Details: [REPORT.md](REPORT.md) (in Russian).
+
+---
+
+*Full description below, in Russian.*
+
+## currency_converter
 
 Десктопный конвертер валют с графическим интерфейсом (Tkinter) по официальному курсу
 Национального банка Молдовы (BNM).
